@@ -146,6 +146,37 @@ body {
   color: #2B1A15;
 }
 
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.pillar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 120px;
+  padding: 16px;
+  border: 1px solid #111111;
+  color: #2B1A15;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.pillar:hover,
+.pillar:focus-visible {
+  background: #111111;
+  color: #fdf6ec;
+}
+
+@media (max-width: 480px) {
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .arrow-link {
   display: block;
   color: #111111;
