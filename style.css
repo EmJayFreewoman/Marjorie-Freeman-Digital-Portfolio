@@ -86,13 +86,28 @@ body {
   min-height: 120px;
   padding: 16px;
   border: 1px solid #111111;
-  color: #2B1A15;
   text-decoration: none;
   font-weight: bold;
 }
 
-.pillar:hover,
-.pillar:focus-visible {
+.pillar:nth-child(odd) {
+  background: #111111;
+  color: #fdf6ec;
+}
+
+.pillar:nth-child(even) {
+  background: #fdf6ec;
+  color: #111111;
+}
+
+.pillar:nth-child(odd):hover,
+.pillar:nth-child(odd):focus-visible {
+  background: #fdf6ec;
+  color: #111111;
+}
+
+.pillar:nth-child(even):hover,
+.pillar:nth-child(even):focus-visible {
   background: #111111;
   color: #fdf6ec;
 }
