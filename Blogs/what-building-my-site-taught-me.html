@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Building My Site Taught Me About Content Systems — Taylor Freeman</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="../" class="site-name">Taylor Freeman</a>
+      <nav>
+        <a href="../about.html">About Me</a>
+        <a href="../blog.html">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- POST: What building my site taught me about content systems -->
+  <section class="section">
+    <div class="wrap article">
+      <h1>What Building My Site Taught Me About Content Systems</h1>
+      <p class="post-meta"><time datetime="2026-12-16">December 16, 2026</time></p>
+
+      <p class="drop-cap">I began my marketing career almost eight years ago. I didn’t know then that my marketing work would be so intertwined with software engineering. Now, marketing is translating business operations at a digital scale, and it all runs on software. AI has thrown a significant spanner in the works, and, if I'm being honest, it can feel overwhelming to keep up with the pace of change. However, this doesn’t mean I can’t still learn it. I just have to tweak my approach.</p>
+
+      <p>While I am not a software engineer, I definitely don't want to be a vibe coder either. But I had to start somewhere (<i>the spanner is spanner-ing</i> and ain't showing signs of slowing down anytime soon).</p>
+      
+      <p>I built this site using Claude Code. I use Claude CoWork to help keep my files organized and enable Claude to work autonomously with my files and connected apps. I learn through 'doing' and picking up patterns. As I learn, I will write, create, and update this blog.</p>
+
+      <p>My site provides an 'under the hood' look into topics I've been exposed to across my career and gives me a platform to help reinforce my learning by writing about it and breaking complex concepts down into digestible pieces.</p>
+
+      <h2>Sites are made of two layers: structure and style</h2>
+
+      <p>It’s been helpful for me to think of a website like a house: HTML is the walls and rooms, and CSS is the paint and furniture on top and sprinkled in between those walls and rooms, helping bring everything to life.</p>
+
+      <p>Every page on my site has its own HTML file. It tells the browser what’s on the page and how it’s organized: <em>this is a heading, this is a paragraph, this is a link.</em></p>
+
+      <p>CSS controls how all of it looks: colors, fonts, spacing, layout. My site has one stylesheet, <code>style.css</code>, shared by every page. Each page connects to it with one line in its <code>head</code>:</p>
+
+      <pre><code>link rel="stylesheet" href="style.css"</code></pre>
+
+      <p>Because every page links to the same file, I change the design once and the whole site updates.</p>
+
+      <h2>The blueprint every page follows</h2>
+
+      <ol>
+        <li><code>!DOCTYPE html</code> tells the browser this is a modern HTML page.</li>
+        <li><code>head</code> is information about the page that visitors don’t see: the title in the browser tab, the link to <code>style.css</code>, and settings that make it display well on phones.</li>
+        <li><code>header</code> holds my name and the navigation menu.</li>
+        <li>The main section is the content that’s unique to each page, like the post list on Content Strategy.</li>
+        <li><code>footer</code> holds the “Connect with me on LinkedIn” button.</li>
+      </ol>
+
+      <p>Items 1, 2, 3, and 5 are almost identical on every page. Only item 4 changes based on whatever it is I want that specific page to be about. That repetition is a problem, and I ran into it sooner than I expected.</p>
+
+      <h2>The cost of copy and paste: one link, nine files</h2>
+
+      <p>The <i>Blog</i> link in my menu used to jump to the newest post on my homepage. I wanted it to open a page listing every post instead. Simple change, right?</p>
+
+      <p class="emphasis">Except my header, and the menu inside it, is copied into every HTML file.</p> 
+        
+      <p>So pointing one link somewhere new meant editing the same line in <strong class="emphasis">nine separate files</strong>. Miss one, and that page sends visitors somewhere different from the rest of the site.</p>
+
+      <p>CSS already has “change once, update everywhere” built in. HTML doesn’t. A tool called Jekyll, which GitHub Pages can run automatically, would fix this. Here's how:</p>
+
+      <ol>
+        <li>I write the shared parts, like the header and footer, once, in a single layout file.</li>
+        <li>Each page holds only its own content, plus a short note saying which layout to use.</li>
+        <li>Jekyll assembles the full pages every time I publish.</li>
+      </ol>
+
+      <p>My site doesn’t use Jekyll yet. I walk through how I set it up in my next post, <em>Learning Jekyll</em> (coming soon).</p>
+
+      <h2>When a file moves, its links break</h2>
+
+      <p>To keep things organized, I moved my first blog post into its own <code>Blogs</code> folder on my computer, thinking that was enough for Claude Code to see the blog. The post immediately lost all of its styling, and every link pointing to it stopped working because the paths were no longer correct.</p>
+
+      <p>Here’s why: A link like <code>href="style.css"</code> is a <em>relative</em> link: it means “look for this file right next to me.” Once the post lived inside <code>Blogs</code>, the browser went looking for <code>Blogs/style.css</code>, which doesn’t exist. The fix was two dots and a slash:</p>
+
+      <pre><code>link rel="stylesheet" href="../style.css"</code></pre>
+
+      <p><code>../</code> means “go up one folder first.” I made the same fix to the post’s menu links, then updated the homepage and Content Strategy page to point to the post’s new address.</p>
+
+      <p>In a CMS, best believe, one thing is connected to another and when one thing moves, everything connectd to that thing needs to "reroute", for lack of a better term.</p>
+
+      <h2>Adding a third layer: behavior</h2>
+
+      <p>I'm the Queen of Categorization! The new page where all the blogs will be listed needed a filter, so visitors can narrow posts down by topic. HTML and CSS can’t do that on their own. Responding to a click takes a third layer: JavaScript.</p>
+
+      <p>Back to the house analogy: if HTML is the walls and CSS is the paint, JavaScript is the light switches. It’s what makes something happen when you interact with the page.</p>
+
+      <p>My filter is a small file, <code>blog-filter.js</code>. When a visitor picks a category, it shows that category’s topics. When they pick a topic, it hides every post that isn’t tagged with it.</p>
+
+      <h3>The filter is really a taxonomy</h3>
+
+      <p>The code was the easy part. The harder question was what to filter <em>by</em>, and that’s a content strategy question, not a coding one.</p>
+
+      <p>I settled on two levels:</p>
+
+      <ul>
+        <li><strong>Categories</strong> are my six areas of expertise, like Content Strategy and Marketing Operations.</li>
+        <li><strong>Topics</strong> sit under each category, using standard industry terms like Thought Leadership, MarTech Stack, and AI Governance.</li>
+      </ul>
+
+      <p>Every category and topic name lives in one list at the top of the filter file. Each post refers to its tags by a short ID, so if I rename a topic, I change it once and every post follows.</p>
+
+      <h2>The takeaway</h2>
+
+      <p>Keep the shared parts in one place so you can change them in one place. It’s the same principle behind a good content model, a brand style guide, or a CMS template, and it’s how I approach every content system I build.</p>
+
+      <p>My stylesheet already works this way. My tag list does too. My header and footer don’t yet, and that’s exactly what I’ll fix next.</p>
+
+      <p> See you on the next blog post!</p>
+    </div>
+  </section>
+
+  <!-- Contact button, bottom of page, links to LinkedIn -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="contact-btn" href="https://www.linkedin.com/in/marjoriefreeman/" target="_blank" rel="noopener">
+        Connect with me on LinkedIn
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>

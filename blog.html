@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Blogs — Taylor Freeman</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- The filter logic lives in its own file. "defer" waits until the page is built before running it. -->
+  <script src="blog-filter.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="./" class="site-name">Taylor Freeman</a>
+      <nav>
+        <a href="about.html">About Me</a>
+        <a href="blog.html" aria-current="page">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="blog" class="section">
+    <div class="wrap">
+      <h1>All Blogs</h1>
+
+      <!-- FILTERS: blog-filter.js builds the buttons here from its category list.
+           Pick a category to see its topics, then a topic to narrow further. -->
+      <div class="filters" aria-label="Filter posts">
+        <div class="filter-row" id="category-filters"></div>
+        <div class="filter-row filter-row--topics" id="topic-filters" hidden></div>
+      </div>
+
+      <p class="filter-status" id="filter-status" aria-live="polite"></p>
+
+      <!-- POST LIST: to add a post, copy one <article> block.
+           data-categories = which of the 6 pillars it belongs to (ids from blog-filter.js)
+           data-topics     = which topic tags apply (ids from blog-filter.js)
+           Separate multiple ids with a space. -->
+      <div id="post-list">
+
+        <article class="post" data-categories="martech-cms ai-content-intelligence" data-topics="cms-web-publishing web-fundamentals ai-assisted-workflows">
+          <p class="post-format">Tutorial</p>
+          <h2><a href="Blogs/what-building-my-site-taught-me.html">What Building My Site Taught Me About Content Systems</a></h2>
+          <p class="post-meta">December 16, 2026</p>
+          <p class="teaser">What's under the hood of this site, from HTML and CSS to the JavaScript behind the blog filter, and why it maps directly to how I think about content systems.</p>
+          <a href="Blogs/what-building-my-site-taught-me.html" class="arrow-link" aria-label="Read the full post">&rarr;</a>
+        </article>
+
+        <article class="post" data-categories="content-strategy" data-topics="thought-leadership">
+          <p class="post-format">Explainer</p>
+          <h2><a href="Blogs/from-aviation-to-space.html">From Aviation to Space: How Orbital Mechanics Helped The US</a></h2>
+          <p class="post-meta">September 30, 2026</p>
+          <p class="teaser">The inside story of how NASA mathematician Katherine Johnson's hand-verified orbital calculations kept John Glenn safe, and the same working-backward logic still worth stealing today.</p>
+          <a href="Blogs/from-aviation-to-space.html" class="arrow-link" aria-label="Read the full post">&rarr;</a>
+        </article>
+
+        <article class="post post--soon" data-categories="content-strategy" data-topics="timely-content thought-leadership">
+          <p class="post-format">Commentary</p>
+          <h2>The Iran–US Conflict and What It Means at the Pump</h2>
+          <p class="post-meta">Coming soon</p>
+          <p class="teaser">How a conflict overseas shows up in gas prices at home.</p>
+        </article>
+
+
+        <article class="post post--soon" data-categories="martech-cms marketing-operations" data-topics="cms-web-publishing web-fundamentals workflow-design">
+          <p class="post-format">Deep Dive</p>
+          <h2>Using Jekyll to Change a Site Once and Update It Everywhere</h2>
+          <p class="post-meta">Coming soon</p>
+          <p class="teaser">Moving shared page parts into one layout so sitewide changes happen in one place.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="contact-btn" href="https://www.linkedin.com/in/marjoriefreeman/" target="_blank" rel="noopener">
+        Connect with me on LinkedIn
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>

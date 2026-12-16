@@ -192,6 +192,126 @@ body {
   margin-bottom: 8px;
 }
 
+/* Small label above a post title: Explainer, Tutorial, Deep Dive... */
+.post-format {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #555555;
+  margin-bottom: 4px;
+}
+
+/* Posts announced but not published yet: no link, softer title */
+.post--soon h2 {
+  color: #2B1A15;
+  opacity: 0.75;
+}
+
+/* The browser hides elements marked "hidden"; this makes sure our layout rules can't override that. */
+[hidden] {
+  display: none !important;
+}
+
+.see-all {
+  display: inline-block;
+  margin-top: 32px;
+  color: #CD1C18;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.see-all:hover,
+.see-all:focus-visible {
+  text-decoration: underline;
+}
+
+/* ---------- Blog filters ---------- */
+.filters {
+  margin-bottom: 16px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-row--topics {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #d9cbb8;
+}
+
+.filter-btn {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border: 1px solid #111111;
+  background: #fdf6ec;
+  color: #111111;
+  cursor: pointer;
+}
+
+.filter-row--topics .filter-btn {
+  font-size: 0.8rem;
+  border-color: #8a7a6a;
+}
+
+.filter-btn:hover,
+.filter-btn:focus-visible {
+  background: #ead9c4;
+}
+
+/* The selected button: aria-pressed tells screen readers, and the color tells everyone else */
+.filter-btn[aria-pressed="true"] {
+  background: #111111;
+  color: #fdf6ec;
+  border-color: #111111;
+}
+
+.filter-status {
+  font-size: 0.85rem;
+  color: #555555;
+  margin-bottom: 32px;
+}
+
+/* ---------- Long-form posts (.article) ---------- */
+.article h2 {
+  font-size: 1.3rem;
+  margin: 40px 0 12px;
+}
+
+.article ol,
+.article ul {
+  margin: 20px 0 20px 24px;
+  max-width: 60ch;
+}
+
+.article li + li {
+  margin-top: 8px;
+}
+
+.article code {
+  font-family: Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: #ead9c4;
+  padding: 1px 5px;
+}
+
+/* A block of code on its own line; scrolls sideways instead of breaking the layout on phones */
+.article pre {
+  margin: 20px 0;
+  padding: 14px 16px;
+  background: #111111;
+  overflow-x: auto;
+}
+
+.article pre code {
+  background: none;
+  color: #fdf6ec;
+  padding: 0;
+}
+
 /* ---------- Footer / contact ---------- */
 .site-footer {
   background: #111111;
@@ -226,4 +346,9 @@ body {
     margin-left: 0;
     margin-right: 16px;
   }
+}
+
+/* Emphasized sentence without bold formatting */
+.emphasis {
+  color: #CD1C18;
 }
