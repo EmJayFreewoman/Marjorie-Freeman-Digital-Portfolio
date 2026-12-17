@@ -312,6 +312,57 @@ body {
   padding: 0;
 }
 
+/* Tables: the wrapper scrolls sideways on phones instead of squeezing the columns */
+.article .table-scroll {
+  margin: 24px 0;
+  overflow-x: auto;
+}
+
+.article table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.article th,
+.article td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border-bottom: 1px solid #d8c3a8;
+}
+
+.article thead th {
+  background: #111111;
+  color: #fdf6ec;
+  border-bottom: none;
+}
+
+/* Row labels (first column) */
+.article tbody th {
+  font-weight: bold;
+}
+
+/* Figures: images scale down to the column width, with a caption underneath */
+.article-figure {
+  margin: 28px 0;
+}
+
+.article-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #d8c3a8;
+}
+
+.article-figure figcaption {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #555555;
+}
+
 /* ---------- Footer / contact ---------- */
 .site-footer {
   background: #111111;

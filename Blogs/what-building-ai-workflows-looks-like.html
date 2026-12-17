@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Building AI Workflows Looks Like for a Communications Strategist — Marjorie Freeman</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="../" class="site-name">Marjorie Freeman</a>
+      <nav>
+        <a href="../about.html">About Me</a>
+        <a href="../blog.html">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- POST: What building AI workflows looks like for a communications strategist -->
+  <section class="section">
+    <div class="wrap article">
+      <h1>What Building AI Workflows Looks Like for a Communications Strategist</h1>
+      <p class="post-meta"><time datetime="2026-12-17">December 17, 2026</time></p>
+
+      <p class="drop-cap">What if every technical communication your team published not only informed employees, but also helped engineering leadership understand where there was confusion, resistance or a disconnect between technical strategy and execution?</p>
+
+      <p>I see an opportunity to build a communications function that doesn't just translate strategy but actively informs it, using AI to help bridge the gap between strategic intent and execution.</p>
+
+      <p>Three applications I found particularly compelling in <a href="https://www.interactsoftware.com/blog/ai-in-internal-communications-tips/" target="_blank" rel="noopener">Interact's guidance on AI in internal communications</a> were pressure-testing messages, developing leadership voice profiles and making sense of survey feedback. I see them as parts of an interconnected strategy:</p>
+
+      <!-- Wide tables scroll sideways on phones instead of breaking the layout -->
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Capability</th>
+              <th scope="col">Business value</th>
+              <th scope="col">How to measure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Feedback intelligence</th>
+              <td>Surface recurring concerns and barriers to execution.</td>
+              <td>Recurring question themes; time to surface insights.</td>
+            </tr>
+            <tr>
+              <th scope="row">Audience intelligence</th>
+              <td>Understand what employees know, need and misunderstand.</td>
+              <td>Comprehension; knowledge gaps; engagement by audience segment.</td>
+            </tr>
+            <tr>
+              <th scope="row">Leadership communications</th>
+              <td>Deliver accurate, audience-informed and strategically aligned messaging.</td>
+              <td>Approval cycles; message comprehension; completion of intended actions.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Real-world scenario: introducing an internal developer platform</h2>
+
+      <p><em>Illustrative scenario: engineering leadership is introducing a new platform to reduce repetitive work and help developers ship software faster.</em></p>
+
+      <p><strong>Purpose:</strong> Leadership needs engineers to understand why the change is happening, how it affects their work and what actions they need to take. Equally, leadership needs visibility into barriers to adoption.</p>
+
+      <p><strong>Hypothesis:</strong> Establishing an AI-enabled communications feedback loop can improve both employee understanding and leadership decision-making.</p>
+
+      <h3>How?</h3>
+
+      <p>The architecture below connects technical knowledge and employee feedback to the decisions a communications strategist makes. The tools are illustrative, not assumptions about any organization’s existing infrastructure.</p>
+
+      <!-- Clicking the diagram opens the full-size image in a new tab, so readers can zoom in -->
+      <figure class="article-figure">
+        <a href="../images/blog/ai-communications-intelligence-architecture.png" target="_blank" rel="noopener">
+          <img src="../images/blog/ai-communications-intelligence-architecture.png"
+               alt="Diagram of an Integrated Communications Intelligence System, read from the bottom up. Foundational governance (data privacy and data integrity) comes first. Step 1, knowledge and evidence: engineering sources such as SharePoint or Confluence, plus employee listening sources such as forms, Teams and platform analytics. AI accountability and employee-trust safeguards sit above it. Step 2, structured communications operations: linked initiative records and feedback records in Airtable or Microsoft Lists. Step 3, workflow orchestration in Make.com or Power Automate. Step 4, AI synthesis and analysis: technical intelligence using enterprise AI with retrieval-augmented generation, and audience intelligence using authorized feedback data. Step 5, the communications manager combines both to recommend messaging, draft in the leader's voice and pressure-test it. Step 6, after SME verification and leadership approval: leadership communications on Teams or the intranet, and leadership insights in a Power BI dashboard. Employee feedback and measured outcomes loop back to Step 1."
+               loading="lazy">
+        </a>
+        <figcaption>Illustrative architecture: establish governance first, then read upward from Step 1. Select the diagram to open it full size.</figcaption>
+      </figure>
+
+      <h2>What this could look like in practice</h2>
+
+      <p>Imagine that the initial announcement for the developer platform focuses on the deadline for migrating. Employee questions reveal a different priority: engineering teams are concerned about disrupting planned releases.</p>
+
+      <p>An AI-assisted analysis could group those questions by affected team and link them to the initiative. I would verify the concern with engineers, review the rollout constraints and recommend a different message to leadership.</p>
+
+      <p><strong>Before:</strong> “Migrate to the new platform by the end of the month.”</p>
+
+      <p><strong>After:</strong> “Review your team’s migration requirements, identify any conflicts with upcoming releases and raise them through the designated support channel.”</p>
+
+      <p>If engineering confirms a genuine scheduling conflict, I would recommend that leadership consider a phased rollout or an exception process. The communication itself would describe only the actions and policies leadership has approved. I would also use a leader-approved voice profile to draft the message and AI to pressure-test it for unanswered questions. Simulated audience reactions are starting points for review, not evidence of employee sentiment. AI can surface the signal; it cannot authorize that decision.</p>
+
+      <h2>Building trust into the system</h2>
+
+      <p>A fluent AI response can still contradict its source or faithfully summarize an outdated document, as ByteByteGo explains in <a href="https://blog.bytebytego.com/p/why-do-llms-lie" target="_blank" rel="noopener">“Why Do LLMs Lie?”</a> I would use retrieval-augmented generation (RAG) to supply the model with current, approved evidence. Source ownership, effective dates and approval status make claims traceable; missing or conflicting evidence triggers a needs-review status, not a guess. Engineers validate technical claims, leaders approve their messaging, and employee feedback is aggregated or de-identified where appropriate.</p>
+
+      <h2>Where I would start</h2>
+
+      <p>Simply sending out a survey is not enough, especially as someone new to an organization. I would start with strategic discovery and a communications audit:</p>
+
+      <ul>
+        <li><strong>Chiefs of Staff and engineering leaders:</strong> Identify strategic priorities, desired outcomes and existing barriers to execution.</li>
+        <li><strong>Engineers and technical experts:</strong> Understand the platform, upcoming changes, dependencies and technical constraints.</li>
+        <li><strong>Employees and platform users:</strong> Learn where they consume information, encounter confusion and need support.</li>
+        <li><strong>Communications team:</strong> Review current workflows, knowledge repositories, feedback and performance data.</li>
+      </ul>
+
+      <p>With that baseline, I would pilot one initiative and compare median draft-to-approval time, recurring question rates and the percentage of engineers who correctly identify their next action. I would monitor migration progress alongside technical and support factors, without attributing adoption to communications alone. The goal isn’t to introduce AI for its own sake. It’s to understand where AI can make the communications function more effective.</p>
+    </div>
+  </section>
+
+  <!-- Contact button, bottom of page, links to LinkedIn -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="contact-btn" href="https://www.linkedin.com/in/marjoriefreeman/" target="_blank" rel="noopener">
+        Connect with me on LinkedIn
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>
